@@ -9,6 +9,7 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 interface EbookItem {
   title: string;
   hook: string;
+  badge?: string;
   price: string;
   url: string;
 }
@@ -16,37 +17,43 @@ interface EbookItem {
 const EBOOKS: EbookItem[] = [
   {
     title: 'BROKE AT 17',
-    hook: 'the teen money playbook',
+    hook: 'The teen money playbook — practical mindset and money moves to stop staying stuck.',
+    badge: 'Money Playbook',
     price: '$3',
     url: 'https://play.google.com/store/books/details?id=JDcZEgAAQBAJ',
   },
   {
     title: 'Sunset Vendetta',
-    hook: 'psychological thriller',
+    hook: 'A fast-paced psychological thriller built around obsession, payback, and secrets.',
+    badge: 'Psychological Thriller',
     price: '$3',
     url: 'https://play.google.com/store/books/details?id=th0OEgAAQBAJ',
   },
   {
     title: 'THE REPLACEMENT',
-    hook: 'Ship-of-Theseus thriller',
+    hook: 'A Ship-of-Theseus thriller questioning what remains when everything around you is swapped.',
+    badge: 'Sci-Fi Thriller',
     price: '$3',
     url: 'https://play.google.com/store/books/details?id=1UMZEgAAQBAJ',
   },
   {
     title: 'HER LAST LIE',
-    hook: 'romantic psychological thriller',
+    hook: 'A romantic psychological thriller packed with betrayal, tension, and late-night twists.',
+    badge: 'Romantic Thriller',
     price: '$3',
     url: 'https://play.google.com/store/books/details?id=3DcZEgAAQBAJ',
   },
   {
     title: "I'VE BEEN HERE BEFORE",
-    hook: 'psychological thriller',
+    hook: 'A mind-bending psychological thriller where memory and deja vu collide.',
+    badge: 'Psychological Thriller',
     price: '$3',
     url: 'https://play.google.com/store/books/details?id=Vx0hEgAAQBAJ',
   },
   {
     title: 'Halloween Coloring Book',
-    hook: 'bold and easy coloring',
+    hook: 'Bold and easy coloring pages made to relax, unplug, and create offline.',
+    badge: 'Coloring Book',
     price: '$3',
     url: 'https://play.google.com/store/books/details?id=txohEgAAQBAJ',
   },
@@ -75,7 +82,7 @@ export const EbooksPage: React.FC<EbooksPageProps> = ({ onBack }) => {
               My Ebooks
             </h1>
             <p className="mt-2 text-base sm:text-lg text-violet-200/85">
-              6 books, $3 each on Google Play Books.
+              6 books, $3 each on Google Play Books. Pick one to read today and support what we are building.
             </p>
           </div>
         </div>
@@ -87,13 +94,19 @@ export const EbooksPage: React.FC<EbooksPageProps> = ({ onBack }) => {
               className="ps2-panel ps2-panel-hover rounded-2xl p-5 flex flex-col justify-between gap-5 transition-all min-w-0"
             >
               <div>
-                <div className="text-sm font-mono font-bold text-cyan-300 mb-2">
-                  {book.price}
+                <div className="flex items-center gap-2 text-xs font-medium text-violet-300/85 mb-2">
+                  <span className="font-mono font-bold text-cyan-300">{book.price}</span>
+                  {book.badge && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>{book.badge}</span>
+                    </>
+                  )}
                 </div>
                 <h2 className="text-xl font-bold text-white tracking-tight break-words">
                   {book.title}
                 </h2>
-                <p className="mt-2 text-sm sm:text-base text-violet-100/85 leading-relaxed">
+                <p className="mt-2 text-sm sm:text-[15px] text-violet-100/85 leading-relaxed">
                   {book.hook}
                 </p>
               </div>
@@ -104,7 +117,7 @@ export const EbooksPage: React.FC<EbooksPageProps> = ({ onBack }) => {
                 rel="noopener noreferrer"
                 className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-[#090517] hover:bg-cyan-300 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
               >
-                <span>Read it</span>
+                <span>Read on Google Play</span>
                 <ExternalLink className="w-4 h-4 shrink-0" />
               </a>
             </article>

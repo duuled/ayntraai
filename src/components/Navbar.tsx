@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { BookOpen, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   currentPage: 'hub' | 'ebooks';
@@ -13,11 +13,11 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Tools', sectionId: 'directory' },
+  { label: 'Models', sectionId: 'recommended' },
+  { label: 'Directory', sectionId: 'directory' },
   { label: 'Templates', sectionId: 'templates' },
   { label: 'Playbook', sectionId: 'playbook' },
   { label: 'Missed-Call AI', sectionId: 'offer' },
-  { label: 'Brands', sectionId: 'brands' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -70,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileOpen(false);
                 onNavigateHub();
               }}
-              className="min-h-[40px] px-4 py-2 text-xs sm:text-sm font-semibold text-[#090517] bg-cyan-400 rounded-lg hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
+              className="min-h-[40px] px-4 py-2 text-xs sm:text-sm font-bold text-[#090517] bg-cyan-400 rounded-lg hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
             >
               Back to Ayntra
             </button>
@@ -81,9 +81,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileOpen(false);
                 onNavigateEbooks();
               }}
-              className="min-h-[40px] px-4 py-2 text-xs sm:text-sm font-semibold text-cyan-200 border border-cyan-400/40 bg-cyan-400/10 rounded-lg hover:bg-cyan-400/20 hover:border-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-[#090517] bg-cyan-400 rounded-lg shadow-[0_0_16px_rgba(34,211,238,0.3)] hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
             >
-              Ebooks ($3)
+              <BookOpen className="w-3.5 h-3.5 shrink-0" />
+              <span>My Ebooks ($3)</span>
             </button>
           )}
 
@@ -117,11 +118,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                handleLinkClick('music');
+                handleLinkClick('brands');
               }}
               className="min-h-[44px] w-full text-left px-3 py-2 text-base font-medium text-violet-100 hover:text-cyan-300 hover:bg-cyan-400/10 rounded-lg transition-colors cursor-pointer"
             >
-              Music & GTA 6
+              Brands &amp; Media
             </button>
           </nav>
         </div>

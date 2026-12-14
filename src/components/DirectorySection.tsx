@@ -9,19 +9,22 @@ import { AI_TOOLS, TOOL_CATEGORIES, ToolCategory } from '../data/tools';
 
 export const DirectorySection: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<'All' | ToolCategory>('All');
+  const [selectedCategory, setSelectedCategory] = useState<'All' | 'Recommended' | ToolCategory>('All');
   const [showAll, setShowAll] = useState(false);
 
   const filteredTools = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return AI_TOOLS.filter((tool) => {
-      const matchesCategory = selectedCategory === 'All' || tool.category === selectedCategory;
+      const matchesCategory =
+        selectedCategory === 'All' ||
+        (selectedCategory === 'Recommended' ? Boolean(tool.recommended) : tool.category === selectedCategory);
       if (!matchesCategory) return false;
       if (!q) return true;
       return (
         tool.name.toLowerCase().includes(q) ||
         tool.description.toLowerCase().includes(q) ||
-        tool.category.toLowerCase().includes(q)
+        tool.category.toLowerCase().includes(q) ||
+        (tool.bestFor ? tool.bestFor.toLowerCase().includes(q) : false)
       );
     });
   }, [searchQuery, selectedCategory]);
@@ -90,6 +93,17 @@ export const DirectorySection: React.FC = () => {
             >
               All ({AI_TOOLS.length})
             </button>
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('Recommended')}
+              className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                selectedCategory === 'Recommended'
+                  ? 'bg-cyan-400 text-[#090517] shadow-[0_0_16px_rgba(34,211,238,0.3)]'
+                  : 'bg-[#130D1E] text-cyan-200 border border-cyan-400/40 hover:border-cyan-300 hover:text-white'
+              }`}
+            >
+              Recommended Picks
+            </button>
             {TOOL_CATEGORIES.map((category) => (
               <button
                 key={category}
@@ -145,6 +159,12 @@ export const DirectorySection: React.FC = () => {
                       >
                         {tool.tag}
                       </span>
+                      {tool.recommended && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-semibold text-cyan-200 shrink-0">Recommended</span>
+                        </>
+                      )}
                     </div>
 
                     <h3 className="text-lg font-bold text-white tracking-tight break-words">
@@ -154,6 +174,12 @@ export const DirectorySection: React.FC = () => {
                     <p className="mt-2 text-sm sm:text-[15px] text-violet-100/85 leading-relaxed break-words">
                       {tool.description}
                     </p>
+
+                    {tool.bestFor && (
+                      <p className="mt-2 text-xs font-medium text-cyan-300">
+                        {tool.bestFor}
+                      </p>
+                    )}
                   </div>
 
                   <a

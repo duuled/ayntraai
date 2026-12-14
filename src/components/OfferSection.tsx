@@ -21,13 +21,13 @@ export const OfferSection: React.FC = () => {
 
           <div className="mt-5 space-y-3 text-base sm:text-lg text-violet-100/90 leading-relaxed max-w-3xl">
             <p>
-              An AI agent that answers missed calls for med spas and books the appointment like a front desk would.
+              Every unanswered ring at a med spa or local business is a customer calling the next spot on Google. Our AI agent answers missed calls, handles questions, and books the appointment straight to the calendar like a real front desk.
             </p>
             <p className="text-cyan-200 font-medium">
-              Comment DEMO on @officialourenzo and try it on a real number before paying anything.
+              Comment DEMO on @officialourenzo and test it live on a real phone number before paying a dime.
             </p>
             <p className="font-mono text-sm sm:text-base text-violet-200/90 pt-1">
-              $250 one-time setup, then about $10/month in call minutes paid by the business.
+              $250 one-time setup, then about $10/month in call minutes paid directly by the business.
             </p>
           </div>
 

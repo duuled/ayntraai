@@ -25,6 +25,8 @@ export interface AiTool {
   tag: ToolBadge;
   category: ToolCategory;
   url: string;
+  recommended?: boolean;
+  bestFor?: string;
 }
 
 export const TOOL_CATEGORIES: ToolCategory[] = [
@@ -50,6 +52,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Open source',
     category: 'Agents & Automation',
     url: 'https://github.com/NousResearch/hermes-agent',
+    recommended: true,
+    bestFor: 'Best autonomous personal agent',
   },
   {
     id: 'ag-2',
@@ -58,6 +62,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Open source',
     category: 'Agents & Automation',
     url: 'https://openclaw.ai',
+    recommended: true,
+    bestFor: 'Best chat & app automation agent',
   },
   {
     id: 'ag-3',
@@ -66,6 +72,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Open source',
     category: 'Agents & Automation',
     url: 'https://n8n.io',
+    recommended: true,
+    bestFor: 'Best #1 business automation engine',
   },
   {
     id: 'ag-4',
@@ -74,6 +82,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Free',
     category: 'Agents & Automation',
     url: 'https://n8n.io/workflows',
+    recommended: true,
+    bestFor: 'Best ready-made agent templates',
   },
   {
     id: 'ag-5',
@@ -106,6 +116,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Open source',
     category: 'Agents & Automation',
     url: 'https://browser-use.com',
+    recommended: true,
+    bestFor: 'Best web-clicking & scraping agent',
   },
   {
     id: 'ag-9',
@@ -340,6 +352,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Open source',
     category: 'Open Models & LM Studio',
     url: 'https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B-GGUF',
+    recommended: true,
+    bestFor: 'Best everyday LM Studio agent model',
   },
   {
     id: 'om-3',
@@ -356,6 +370,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Open source',
     category: 'Open Models & LM Studio',
     url: 'https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-8B-Preview',
+    recommended: true,
+    bestFor: 'Best reasoning + chat toggle model',
   },
   {
     id: 'om-5',
@@ -364,6 +380,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Open source',
     category: 'Open Models & LM Studio',
     url: 'https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B',
+    recommended: true,
+    bestFor: 'Best uncensored custom fine-tune',
   },
   {
     id: 'om-6',
@@ -420,6 +438,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Open source',
     category: 'Open Models & LM Studio',
     url: 'https://huggingface.co/collections/unsloth/deepseek-r1-6782d6b38c3de7bb38853b0a',
+    recommended: true,
+    bestFor: 'Best deep step-by-step reasoning',
   },
   {
     id: 'om-13',
@@ -428,6 +448,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Open source',
     category: 'Open Models & LM Studio',
     url: 'https://huggingface.co/Qwen',
+    recommended: true,
+    bestFor: 'Best all-around open weights',
   },
   {
     id: 'om-14',
@@ -436,6 +458,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Open source',
     category: 'Open Models & LM Studio',
     url: 'https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF',
+    recommended: true,
+    bestFor: 'Best local coding & script model',
   },
   {
     id: 'om-15',
@@ -468,6 +492,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Open source',
     category: 'Open Models & LM Studio',
     url: 'https://huggingface.co/google/gemma-3-4b-it',
+    recommended: true,
+    bestFor: 'Best fast model for standard laptops',
   },
   {
     id: 'om-19',
@@ -534,6 +560,8 @@ export const AI_TOOLS: AiTool[] = [
     tag: 'Free',
     category: 'Chat & Writing',
     url: 'https://lmstudio.ai',
+    recommended: true,
+    bestFor: 'Best #1 app to run local models',
   },
   {
     id: 'cw-2',

@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { QuantumBackground } from './components/QuantumBackground';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { RecommendedModelsSection } from './components/RecommendedModelsSection';
 import { DirectorySection } from './components/DirectorySection';
 import { TemplatesSection } from './components/TemplatesSection';
 import { PlaybookSection } from './components/PlaybookSection';
@@ -59,37 +60,43 @@ export default function App() {
           ) : (
             <>
               {/* 1. HERO */}
-              <Hero onGetFreeTools={() => scrollToSection('directory')} />
+              <Hero
+                onGetFreeTools={() => scrollToSection('recommended')}
+                onOpenEbooksPage={handleNavigateEbooks}
+              />
 
-              {/* 2. FREE AI TOOLS DIRECTORY — 100 TOOLS */}
+              {/* 2. RECOMMENDED AI MODELS & $0 AUTOMATION STACK */}
+              <RecommendedModelsSection onOpenEbooksPage={handleNavigateEbooks} />
+
+              {/* 3. FREE AI TOOLS, AGENTS & OPEN MODELS DIRECTORY */}
               <DirectorySection />
 
-              {/* 3. COPY-PASTE TEMPLATES — 110 TEMPLATES */}
+              {/* 4. COPY-PASTE TEMPLATES */}
               <TemplatesSection />
 
-              {/* 4. FREE PLAYBOOK / CHECKLIST */}
-              <PlaybookSection />
+              {/* 5. FREE PLAYBOOK / CHECKLIST */}
+              <PlaybookSection onOpenEbooksPage={handleNavigateEbooks} />
 
-              {/* 5. THE OFFER — MISSED-CALL AI AGENT */}
+              {/* 6. THE OFFER — MISSED-CALL AI AGENT */}
               <OfferSection />
 
-              {/* 6. MY MUSIC */}
+              {/* 7. MY MUSIC */}
               <MusicSection />
 
-              {/* 7. GTA 6 VIDEOS */}
+              {/* 8. GTA 6 VIDEOS */}
               <GtaSection />
 
-              {/* 8. MY BRANDS & WEBSITES */}
+              {/* 9. MY BRANDS & WEBSITES */}
               <BrandsSection />
 
-              {/* 9. MY EBOOKS */}
+              {/* 10. MY EBOOKS */}
               <MyEbooksSection onOpenEbooksPage={handleNavigateEbooks} />
             </>
           )}
         </main>
 
-        {/* 10. FOOTER */}
-        <Footer />
+        {/* 11. FOOTER */}
+        <Footer onOpenEbooksPage={handleNavigateEbooks} />
       </div>
     </div>
   );
