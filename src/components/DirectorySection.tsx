@@ -3,339 +3,186 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useMemo } from 'react';
-import { Search, X } from 'lucide-react';
-
-export type CostType = 'FREE' | 'OPEN SOURCE' | 'PAID';
-
-export interface DirectoryTool {
-  name: string;
-  description: string;
-  cost: string;
-  label: CostType;
-  category:
-    | 'Build agents'
-    | 'Run models free'
-    | 'Voice agents'
-    | 'Make content'
-    | 'Talking-face models';
-}
-
-const DIRECTORY_TOOLS: DirectoryTool[] = [
-  // Build agents
-  {
-    name: 'n8n',
-    description: 'Free self-hosted workflow automation to connect APIs and agent steps.',
-    cost: 'Free self-hosted automation',
-    label: 'FREE',
-    category: 'Build agents',
-  },
-  {
-    name: 'OpenClaw',
-    description: 'Open-source personal AI agent.',
-    cost: 'Open source',
-    label: 'OPEN SOURCE',
-    category: 'Build agents',
-  },
-  {
-    name: 'CrewAI',
-    description: 'Build multi-agent systems that collaborate across tasks.',
-    cost: 'Open source',
-    label: 'OPEN SOURCE',
-    category: 'Build agents',
-  },
-  {
-    name: 'LangGraph',
-    description: 'Build multi-agent systems with stateful workflows.',
-    cost: 'Open source',
-    label: 'OPEN SOURCE',
-    category: 'Build agents',
-  },
-  {
-    name: 'Browser Use',
-    description: 'AI that drives the browser to navigate pages and complete tasks.',
-    cost: 'Open source',
-    label: 'OPEN SOURCE',
-    category: 'Build agents',
-  },
-  {
-    name: 'OpenCode',
-    description: 'Terminal coding agent for writing and editing code.',
-    cost: 'Open source',
-    label: 'OPEN SOURCE',
-    category: 'Build agents',
-  },
-
-  // Run models free
-  {
-    name: 'LM Studio',
-    description: 'Run AI models on your own PC locally.',
-    cost: 'Free',
-    label: 'FREE',
-    category: 'Run models free',
-  },
-  {
-    name: 'Ollama',
-    description: 'Run open-weight AI models locally from your computer.',
-    cost: 'Free',
-    label: 'FREE',
-    category: 'Run models free',
-  },
-
-  // Voice agents
-  {
-    name: 'Bland AI',
-    description: 'Voice agents that make inbound and outbound phone calls.',
-    cost: 'Paid',
-    label: 'PAID',
-    category: 'Voice agents',
-  },
-  {
-    name: 'Vapi',
-    description: 'Voice agents that make calls with programmable voice pipelines.',
-    cost: 'Paid',
-    label: 'PAID',
-    category: 'Voice agents',
-  },
-
-  // Make content
-  {
-    name: 'OpenShorts',
-    description: 'AI short videos built with an open-source pipeline.',
-    cost: 'Open source',
-    label: 'OPEN SOURCE',
-    category: 'Make content',
-  },
-  {
-    name: 'Upload-Post',
-    description: 'Free posting to Instagram and YouTube.',
-    cost: '10 uploads a month free',
-    label: 'FREE',
-    category: 'Make content',
-  },
-  {
-    name: 'Substack Gateway',
-    description: 'Publish to Substack directly from your own agent.',
-    cost: 'Open source',
-    label: 'OPEN SOURCE',
-    category: 'Make content',
-  },
-
-  // Talking-face models
-  {
-    name: 'SadTalker',
-    description: 'Talking-face video model that animates portraits from audio (needs a real GPU).',
-    cost: 'Free (needs a real GPU)',
-    label: 'FREE',
-    category: 'Talking-face models',
-  },
-  {
-    name: 'MuseTalk',
-    description: 'Real-time talking-face generation model (needs a real GPU).',
-    cost: 'Free (needs a real GPU)',
-    label: 'FREE',
-    category: 'Talking-face models',
-  },
-];
-
-const CATEGORIES: Array<DirectoryTool['category']> = [
-  'Build agents',
-  'Run models free',
-  'Voice agents',
-  'Make content',
-  'Talking-face models',
-];
+import React, { useMemo, useState } from 'react';
+import { ExternalLink, Search, X } from 'lucide-react';
+import { AI_TOOLS, TOOL_CATEGORIES, ToolCategory } from '../data/tools';
 
 export const DirectorySection: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<'ALL' | DirectoryTool['category']>('ALL');
-  const [selectedCost, setSelectedCost] = useState<'ALL' | CostType>('ALL');
+  const [selectedCategory, setSelectedCategory] = useState<'All' | ToolCategory>('All');
+  const [showAll, setShowAll] = useState(false);
 
   const filteredTools = useMemo(() => {
-    return DIRECTORY_TOOLS.filter((tool) => {
-      const q = searchQuery.trim().toLowerCase();
-      const matchesQuery =
-        !q ||
+    const q = searchQuery.trim().toLowerCase();
+    return AI_TOOLS.filter((tool) => {
+      const matchesCategory = selectedCategory === 'All' || tool.category === selectedCategory;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
         tool.name.toLowerCase().includes(q) ||
         tool.description.toLowerCase().includes(q) ||
-        tool.cost.toLowerCase().includes(q) ||
-        tool.category.toLowerCase().includes(q);
-      const matchesCat = selectedCategory === 'ALL' || tool.category === selectedCategory;
-      const matchesCost = selectedCost === 'ALL' || tool.label === selectedCost;
-      return matchesQuery && matchesCat && matchesCost;
+        tool.category.toLowerCase().includes(q)
+      );
     });
-  }, [searchQuery, selectedCategory, selectedCost]);
+  }, [searchQuery, selectedCategory]);
 
-  const getLabelColor = (label: CostType) => {
-    switch (label) {
-      case 'FREE':
-        return 'text-sky-200 border-sky-300/25 bg-[#091E2C]/65';
-      case 'OPEN SOURCE':
-        return 'text-purple-200 border-purple-300/25 bg-[#130D1E]/80';
-      case 'PAID':
-        return 'text-[#b7add4] border-purple-300/[0.15] bg-[#160e28]/60';
-    }
-  };
-
-  const visibleCategories = CATEGORIES.filter(
-    (cat) => selectedCategory === 'ALL' || cat === selectedCategory
-  );
+  const isFiltered = searchQuery.trim().length > 0 || selectedCategory !== 'All';
+  const visibleTools = isFiltered || showAll ? filteredTools : filteredTools.slice(0, 12);
 
   return (
-    <section id="directory" className="py-20 sm:py-24 border-t border-purple-300/[0.09]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl space-y-2.5 mb-10">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-purple-300">
-            01 · The Directory
+    <section id="directory" className="px-4 py-12 sm:px-6 sm:py-16 scroll-mt-16">
+      <div className="mx-auto max-w-6xl">
+        {/* Section Header + Live Count */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Free AI Tools, Agents &amp; Open Models Directory
+            </h2>
+            <p className="mt-1.5 text-sm sm:text-base text-violet-200/80">
+              {AI_TOOLS.length} free AI agents, n8n workflows, LM Studio custom models, and open-source tools.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
-            Free & open-source tools to build your own AI agents.
-          </h2>
-          <p className="text-[#b7add4] text-sm sm:text-base leading-relaxed">
-            Browse by category or search below. Every tool is labeled as free, open source, or paid.
-          </p>
+          <div className="text-sm sm:text-base font-mono tabular-nums font-semibold text-cyan-300 shrink-0">
+            {filteredTools.length} {filteredTools.length === 1 ? 'tool' : 'tools'}
+          </div>
         </div>
 
-        {/* Minimalist Nostalgia Purple Obsidian Search & Filter Bar */}
-        <div className="rounded-lg bg-[#10091e]/65 border border-purple-300/[0.11] p-3.5 sm:p-4 mb-10 space-y-3 backdrop-blur-sm">
-          <div className="flex flex-col md:flex-row gap-3">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#8f83b3] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search tools (n8n, Ollama, Bland AI, SadTalker)..."
-                className="w-full pl-10 pr-9 py-2.5 rounded-md bg-[#080510]/85 border border-purple-300/[0.12] text-sm text-white placeholder-[#8f83b3] focus:outline-none focus:border-purple-300/50 transition-colors font-mono"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8f83b3] hover:text-white"
-                  aria-label="Clear search"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-
-            <div className="flex items-center gap-1 p-1 rounded-md bg-[#080510]/85 border border-purple-300/[0.12] overflow-x-auto">
-              {(['ALL', 'FREE', 'OPEN SOURCE', 'PAID'] as const).map((costType) => (
-                <button
-                  key={costType}
-                  type="button"
-                  onClick={() => setSelectedCost(costType)}
-                  className={`px-3 py-1.5 rounded text-[11px] font-mono whitespace-nowrap transition-colors cursor-pointer ${
-                    selectedCost === costType
-                      ? 'bg-purple-200 text-[#080510] font-bold'
-                      : 'text-[#a597c7] hover:text-white'
-                  }`}
-                >
-                  {costType}
-                </button>
-              ))}
-            </div>
+        {/* Search + Category Filters */}
+        <div className="ps2-panel rounded-2xl p-4 sm:p-5 mb-6 space-y-4">
+          <div className="relative">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-cyan-300/70"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search agents, LM Studio models, n8n, Dolphin, Hermes, OpenClaw..."
+              aria-label="Search free AI tools, models, and agents"
+              className="w-full min-h-[48px] rounded-xl border border-cyan-400/25 bg-[#090517]/85 pl-11 pr-11 py-2.5 text-base text-white placeholder:text-violet-300/50 focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear tool search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[40px] min-w-[40px] flex items-center justify-center text-violet-300 hover:text-white rounded-lg cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div
+            role="group"
+            aria-label="Filter tools by category"
+            className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
+          >
             <button
               type="button"
-              onClick={() => setSelectedCategory('ALL')}
-              className={`px-3 py-1.5 rounded text-xs font-mono transition-colors cursor-pointer ${
-                selectedCategory === 'ALL'
-                  ? 'bg-purple-300/20 text-white border border-purple-300/35'
-                  : 'text-[#a597c7] hover:text-white border border-transparent'
+              onClick={() => setSelectedCategory('All')}
+              className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                selectedCategory === 'All'
+                  ? 'bg-cyan-400 text-[#090517] shadow-[0_0_16px_rgba(34,211,238,0.3)]'
+                  : 'bg-[#130D1E] text-violet-200 border border-cyan-400/20 hover:border-cyan-300/50 hover:text-white'
               }`}
             >
-              All
+              All ({AI_TOOLS.length})
             </button>
-            {CATEGORIES.map((cat) => (
+            {TOOL_CATEGORIES.map((category) => (
               <button
-                key={cat}
+                key={category}
                 type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded text-xs font-mono transition-colors cursor-pointer ${
-                  selectedCategory === cat
-                    ? 'bg-[#091E2C]/80 text-sky-200 border border-sky-300/35'
-                    : 'text-[#a597c7] hover:text-white border border-transparent'
+                onClick={() => setSelectedCategory(category)}
+                className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  selectedCategory === category
+                    ? 'bg-cyan-400 text-[#090517] shadow-[0_0_16px_rgba(34,211,238,0.3)]'
+                    : 'bg-[#130D1E] text-violet-200 border border-cyan-400/20 hover:border-cyan-300/50 hover:text-white'
                 }`}
               >
-                {cat}
+                {category}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Grouped Directory Results */}
+        {/* Tools Grid */}
         {filteredTools.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-purple-300/20 p-10 text-center">
-            <p className="text-sm text-[#d4cbe9] font-mono mb-3">No matching tools found.</p>
+          <div className="ps2-panel rounded-2xl p-8 text-center">
+            <p className="text-base text-violet-200">
+              No tools matched "{searchQuery}".
+            </p>
             <button
               type="button"
               onClick={() => {
                 setSearchQuery('');
-                setSelectedCategory('ALL');
-                setSelectedCost('ALL');
+                setSelectedCategory('All');
               }}
-              className="px-4 py-2 rounded-md bg-purple-200 text-[#080510] text-xs font-mono font-bold cursor-pointer"
+              className="mt-4 min-h-[44px] px-5 py-2 rounded-xl bg-cyan-400/15 border border-cyan-400/40 text-sm font-semibold text-cyan-200 hover:bg-cyan-400/25 cursor-pointer"
             >
               Reset filters
             </button>
           </div>
         ) : (
-          <div className="space-y-12">
-            {visibleCategories.map((categoryName) => {
-              const toolsInCategory = filteredTools.filter((t) => t.category === categoryName);
-              if (toolsInCategory.length === 0) return null;
-
-              return (
-                <div key={categoryName} className="space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-purple-300/[0.09]">
-                    <h3 className="text-base sm:text-lg font-mono font-semibold text-white tracking-tight">
-                      {categoryName}
-                    </h3>
-                    <span className="text-[11px] font-mono text-[#8f83b3]">
-                      {toolsInCategory.length} tools
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {toolsInCategory.map((tool) => (
-                      <div
-                        key={tool.name}
-                        className="rounded-lg bg-[#10091e]/55 border border-purple-300/[0.11] hover:border-sky-300/40 p-5 flex flex-col justify-between gap-4 backdrop-blur-sm transition-colors"
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {visibleTools.map((tool) => (
+                <article
+                  key={tool.id}
+                  className="ps2-panel ps2-panel-hover rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all min-w-0"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 text-xs font-medium text-violet-300/80 mb-2">
+                      <span className="truncate">{tool.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span
+                        className={
+                          tool.tag === 'Open source'
+                            ? 'font-semibold text-cyan-300 shrink-0'
+                            : 'font-semibold text-violet-200 shrink-0'
+                        }
                       >
-                        <div className="space-y-2.5">
-                          <div className="flex items-center justify-between gap-3">
-                            <h4 className="text-base sm:text-lg font-bold text-white">
-                              {tool.name}
-                            </h4>
-                            <span
-                              className={`px-2 py-0.5 rounded border text-[10px] font-mono font-semibold tracking-wider shrink-0 ${getLabelColor(
-                                tool.label
-                              )}`}
-                            >
-                              {tool.label}
-                            </span>
-                          </div>
+                        {tool.tag}
+                      </span>
+                    </div>
 
-                          <p className="text-sm text-[#cfc6e8] leading-relaxed">
-                            {tool.description}
-                          </p>
-                        </div>
+                    <h3 className="text-lg font-bold text-white tracking-tight break-words">
+                      {tool.name}
+                    </h3>
 
-                        <div className="pt-3 border-t border-purple-300/[0.08] flex items-center justify-between text-[11px] font-mono">
-                          <span className="text-[#8f83b3] uppercase">Cost</span>
-                          <span className="text-sky-200">{tool.cost}</span>
-                        </div>
-                      </div>
-                    ))}
+                    <p className="mt-2 text-sm sm:text-[15px] text-violet-100/85 leading-relaxed break-words">
+                      {tool.description}
+                    </p>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+
+                  <a
+                    href={tool.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/35 bg-[#130D1E] px-4 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-400 hover:text-[#090517] hover:border-cyan-300 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
+                    <span>Open tool</span>
+                    <ExternalLink className="w-4 h-4 shrink-0" />
+                  </a>
+                </article>
+              ))}
+            </div>
+
+            {!isFiltered && filteredTools.length > 12 && (
+              <div className="mt-6 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAll((prev) => !prev)}
+                  className="min-h-[48px] px-6 py-3 rounded-xl border border-cyan-400/40 bg-[#130D1E]/90 text-sm sm:text-base font-semibold text-cyan-200 hover:bg-cyan-400/15 hover:border-cyan-300 transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  {showAll
+                    ? 'Show fewer tools'
+                    : `Show all ${filteredTools.length} tools`}
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>

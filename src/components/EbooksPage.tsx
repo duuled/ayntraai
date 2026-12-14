@@ -4,103 +4,110 @@
  */
 
 import React from 'react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-
-interface EbooksPageProps {
-  onBack: () => void;
-}
+import { ArrowLeft, ExternalLink } from 'lucide-react';
 
 interface EbookItem {
   title: string;
+  hook: string;
   price: string;
   url: string;
 }
 
 const EBOOKS: EbookItem[] = [
   {
+    title: 'BROKE AT 17',
+    hook: 'the teen money playbook',
+    price: '$3',
+    url: 'https://play.google.com/store/books/details?id=JDcZEgAAQBAJ',
+  },
+  {
     title: 'Sunset Vendetta',
+    hook: 'psychological thriller',
     price: '$3',
     url: 'https://play.google.com/store/books/details?id=th0OEgAAQBAJ',
   },
   {
     title: 'THE REPLACEMENT',
+    hook: 'Ship-of-Theseus thriller',
     price: '$3',
     url: 'https://play.google.com/store/books/details?id=1UMZEgAAQBAJ',
   },
   {
     title: 'HER LAST LIE',
+    hook: 'romantic psychological thriller',
     price: '$3',
     url: 'https://play.google.com/store/books/details?id=3DcZEgAAQBAJ',
   },
   {
-    title: 'BROKE AT 17',
-    price: '$3',
-    url: 'https://play.google.com/store/books/details?id=JDcZEgAAQBAJ',
-  },
-  {
     title: "I'VE BEEN HERE BEFORE",
+    hook: 'psychological thriller',
     price: '$3',
     url: 'https://play.google.com/store/books/details?id=Vx0hEgAAQBAJ',
   },
   {
-    title: 'Halloween coloring book',
+    title: 'Halloween Coloring Book',
+    hook: 'bold and easy coloring',
     price: '$3',
     url: 'https://play.google.com/store/books/details?id=txohEgAAQBAJ',
   },
 ];
 
+interface EbooksPageProps {
+  onBack: () => void;
+}
+
 export const EbooksPage: React.FC<EbooksPageProps> = ({ onBack }) => {
   return (
-    <section className="pt-28 pb-24 min-h-[85vh]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div>
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#130D1E]/80 hover:bg-[#1b122b] border border-purple-300/20 hover:border-sky-300/40 text-xs font-mono font-semibold text-purple-100 transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 text-purple-300" />
-            <span>Back to Ayntra Hub</span>
-          </button>
-        </div>
+    <section className="px-4 py-10 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <button
+              type="button"
+              onClick={onBack}
+              className="min-h-[44px] inline-flex items-center gap-2 rounded-xl border border-cyan-400/35 bg-[#130D1E] px-4 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-400/15 hover:border-cyan-300 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              <ArrowLeft className="w-4 h-4 shrink-0" />
+              <span>Back to Ayntra</span>
+            </button>
 
-        <div className="space-y-3 border-b border-purple-300/[0.1] pb-8">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-purple-300">
-            GOOGLE PLAY BOOKS
+            <h1 className="mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+              My Ebooks
+            </h1>
+            <p className="mt-2 text-base sm:text-lg text-violet-200/85">
+              6 books, $3 each on Google Play Books.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-            My Ebooks
-          </h1>
-          <p className="text-base sm:text-lg text-[#d4cbe9]">
-            Thrillers, money guides, and coloring books — $3 each on Google Play.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {EBOOKS.map((book) => (
-            <div
-              key={book.url}
-              className="rounded-lg bg-[#10091e]/60 border border-purple-300/[0.11] hover:border-sky-300/40 p-6 flex flex-col justify-between gap-6 backdrop-blur-sm transition-colors"
+            <article
+              key={book.title}
+              className="ps2-panel ps2-panel-hover rounded-2xl p-5 flex flex-col justify-between gap-5 transition-all min-w-0"
             >
-              <div className="space-y-2">
-                <span className="font-mono text-xs text-sky-200 block">
-                  {book.price} · Google Play
-                </span>
-                <h2 className="text-lg sm:text-xl font-bold text-white leading-snug">
+              <div>
+                <div className="text-sm font-mono font-bold text-cyan-300 mb-2">
+                  {book.price}
+                </div>
+                <h2 className="text-xl font-bold text-white tracking-tight break-words">
                   {book.title}
                 </h2>
+                <p className="mt-2 text-sm sm:text-base text-violet-100/85 leading-relaxed">
+                  {book.hook}
+                </p>
               </div>
 
               <a
                 href={book.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-purple-200 hover:bg-white text-[#080510] font-mono font-bold text-xs transition-colors"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-[#090517] hover:bg-cyan-300 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
               >
-                <span>View on Google Play</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <span>Read it</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
               </a>
-            </div>
+            </article>
           ))}
         </div>
       </div>

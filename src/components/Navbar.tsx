@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, ArrowLeft } from 'lucide-react';
+import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   currentPage: 'hub' | 'ebooks';
@@ -12,154 +12,117 @@ interface NavbarProps {
   onNavigateEbooks: () => void;
 }
 
-const INSTAGRAM_URL = 'https://www.instagram.com/aiayntra';
+const NAV_LINKS = [
+  { label: 'Tools', sectionId: 'directory' },
+  { label: 'Templates', sectionId: 'templates' },
+  { label: 'Playbook', sectionId: 'playbook' },
+  { label: 'Missed-Call AI', sectionId: 'offer' },
+  { label: 'Brands', sectionId: 'brands' },
+];
 
 export const Navbar: React.FC<NavbarProps> = ({
   currentPage,
   onNavigateHub,
   onNavigateEbooks,
 }) => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { label: 'Directory', sectionId: 'directory' },
-    { label: 'My Work', sectionId: 'work' },
-    { label: 'Ebooks', isEbooks: true },
-    { label: 'For Businesses', sectionId: 'for-businesses' },
-    { label: 'About', sectionId: 'about' },
-  ];
-
-  const handleLinkClick = (link: { label: string; sectionId?: string; isEbooks?: boolean }) => {
-    setMobileMenuOpen(false);
-    if (link.isEbooks) {
-      onNavigateEbooks();
-    } else if (link.sectionId) {
-      onNavigateHub(link.sectionId);
-    }
+  const handleLinkClick = (sectionId: string) => {
+    setMobileOpen(false);
+    onNavigateHub(sectionId);
   };
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-200 ${
-        scrolled
-          ? 'bg-[#080510]/85 backdrop-blur-md border-b border-purple-300/[0.1] py-3.5'
-          : 'bg-transparent py-5 border-b border-transparent'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-8">
-          <button
-            type="button"
-            onClick={() => onNavigateHub()}
-            className="flex items-center gap-2 text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-purple-200 transition-colors cursor-pointer font-mono"
-          >
-            <span>ayntra</span>
-          </button>
+    <header className="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#090517]/88 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6">
+        {/* Zone 1: Single text wordmark */}
+        <button
+          type="button"
+          onClick={() => {
+            setMobileOpen(false);
+            onNavigateHub();
+          }}
+          className="text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-cyan-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+        >
+          AYNTRA
+        </button>
 
-          {currentPage === 'hub' ? (
-            <nav className="hidden md:flex items-center gap-8 text-xs font-mono tracking-wide text-[#a597c7]">
-              {navLinks.map((link) => (
-                <button
-                  key={link.label}
-                  type="button"
-                  onClick={() => handleLinkClick(link)}
-                  className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  {link.label}
-                </button>
-              ))}
-            </nav>
-          ) : (
-            <nav className="hidden md:flex items-center gap-6 text-xs font-mono text-[#d0c6ea]">
-              <button
-                type="button"
-                onClick={() => onNavigateHub()}
-                className="flex items-center gap-2 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5 text-purple-300" />
-                <span>Back to Ayntra Hub</span>
-              </button>
-            </nav>
-          )}
-
-          <div className="hidden sm:flex items-center gap-3 shrink-0">
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 text-xs font-mono font-semibold text-purple-100 bg-[#130D1E]/85 hover:bg-[#1b122b] border border-purple-300/25 hover:border-purple-300/50 rounded-md transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5"
+        {/* Zone 2: Single-line nav links (desktop) */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-6 text-sm font-medium text-violet-200/85">
+          {NAV_LINKS.map((item) => (
+            <button
+              key={item.sectionId}
+              type="button"
+              onClick={() => handleLinkClick(item.sectionId)}
+              className="whitespace-nowrap shrink-0 hover:text-cyan-300 hover:underline underline-offset-4 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded py-1"
             >
-              <span>Book a free demo</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-sky-300" />
-            </a>
-          </div>
+              {item.label}
+            </button>
+          ))}
+        </nav>
 
-          <div className="flex md:hidden items-center gap-2">
-            {currentPage === 'ebooks' && (
-              <button
-                type="button"
-                onClick={() => onNavigateHub()}
-                className="px-3 py-1.5 text-xs font-mono text-purple-200 bg-[#130D1E]/80 border border-purple-300/25 rounded-md flex items-center gap-1"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Hub</span>
-              </button>
-            )}
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 text-xs font-mono font-semibold text-purple-100 bg-[#130D1E]/85 border border-purple-300/25 rounded-md whitespace-nowrap"
-            >
-              Free demo
-            </a>
+        {/* Zone 3: 1 primary action + mobile menu button */}
+        <div className="flex items-center gap-2 shrink-0">
+          {currentPage === 'ebooks' ? (
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md text-[#a597c7] hover:text-white transition"
-              aria-label="Toggle mobile menu"
+              onClick={() => {
+                setMobileOpen(false);
+                onNavigateHub();
+              }}
+              className="min-h-[40px] px-4 py-2 text-xs sm:text-sm font-semibold text-[#090517] bg-cyan-400 rounded-lg hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              Back to Ayntra
             </button>
-          </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onNavigateEbooks();
+              }}
+              className="min-h-[40px] px-4 py-2 text-xs sm:text-sm font-semibold text-cyan-200 border border-cyan-400/40 bg-cyan-400/10 rounded-lg hover:bg-cyan-400/20 hover:border-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              Ebooks ($3)
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-violet-100 hover:text-cyan-300 rounded-lg border border-cyan-400/20 bg-[#130D1E]/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
-      {mobileMenuOpen && (
-        <div className="md:hidden border-b border-purple-300/[0.1] bg-[#080510]/95 backdrop-blur-xl px-4 py-4 space-y-3">
-          <nav className="flex flex-col space-y-2.5 font-mono text-sm">
-            {currentPage === 'ebooks' && (
+      {/* Mobile navigation drawer */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-cyan-400/20 bg-[#090517]/95 backdrop-blur-md px-4 py-3">
+          <nav aria-label="Mobile" className="flex flex-col gap-1">
+            {NAV_LINKS.map((item) => (
               <button
+                key={item.sectionId}
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onNavigateHub();
-                }}
-                className="flex items-center gap-2 text-purple-200 py-1.5 text-left"
+                onClick={() => handleLinkClick(item.sectionId)}
+                className="min-h-[44px] w-full text-left px-3 py-2 text-base font-medium text-violet-100 hover:text-cyan-300 hover:bg-cyan-400/10 rounded-lg transition-colors cursor-pointer"
               >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Back to Ayntra Hub</span>
-              </button>
-            )}
-            {navLinks.map((link) => (
-              <button
-                key={link.label}
-                type="button"
-                onClick={() => handleLinkClick(link)}
-                className="text-[#c5b9e3] hover:text-white py-1.5 transition text-left"
-              >
-                {link.label}
+                {item.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                handleLinkClick('music');
+              }}
+              className="min-h-[44px] w-full text-left px-3 py-2 text-base font-medium text-violet-100 hover:text-cyan-300 hover:bg-cyan-400/10 rounded-lg transition-colors cursor-pointer"
+            >
+              Music & GTA 6
+            </button>
           </nav>
         </div>
       )}

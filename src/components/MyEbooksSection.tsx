@@ -4,36 +4,40 @@
  */
 
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 
 interface MyEbooksSectionProps {
   onOpenEbooksPage: () => void;
 }
 
-export const MyEbooksSection: React.FC<MyEbooksSectionProps> = ({ onOpenEbooksPage }) => {
+export const MyEbooksSection: React.FC<MyEbooksSectionProps> = ({
+  onOpenEbooksPage,
+}) => {
   return (
-    <section id="ebooks" className="py-16 sm:py-20 border-t border-purple-300/[0.09]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-lg bg-[#10091e]/60 border border-purple-300/[0.12] p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 backdrop-blur-sm">
-          <div className="space-y-2">
-            <div className="text-[11px] font-mono uppercase tracking-widest text-purple-300">
-              03 · Digital Library
+    <section id="ebooks" className="px-4 py-10 sm:px-6 sm:py-16 scroll-mt-16">
+      <div className="mx-auto max-w-5xl">
+        <div className="ps2-panel ps2-panel-hover rounded-2xl p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 transition-all">
+          <div className="flex items-start gap-4">
+            <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-400/35 bg-[#130D1E] text-cyan-300">
+              <BookOpen className="w-6 h-6" />
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              My Ebooks
-            </h2>
-            <p className="text-sm sm:text-base text-[#d4cbe9] leading-relaxed">
-              Thrillers, money guides, and coloring books — $3 each on Google Play.
-            </p>
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                My Ebooks &mdash; 6 books, $3 each
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-violet-200/85">
+                Open the ebooks page to browse all 6 titles on Google Play.
+              </p>
+            </div>
           </div>
 
           <button
             type="button"
             onClick={onOpenEbooksPage}
-            className="px-6 py-3.5 rounded-md bg-purple-200 hover:bg-white text-[#080510] font-mono font-bold text-xs sm:text-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 text-base font-bold text-[#090517] shadow-[0_0_24px_rgba(34,211,238,0.28)] hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
           >
-            <span>Open My Ebooks</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>See all 6 books</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </button>
         </div>
       </div>

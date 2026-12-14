@@ -1,11 +1,7 @@
 {
-  "name": "Ayntra Innovation - Multimodal Infrastructure Field Inspector",
-  "description": "Mobile-first multimodal AI inspection dashboard for physical infrastructure with live camera, audio streaming, Gemini 3.8 Live API integration, and webhook dispatch.",
-  "requestFramePermissions": [
-    "camera",
-    "microphone",
-    "geolocation"
-  ],
+  "name": "AYNTRA — 100 Free AI Tools + 110 Copy-Paste Templates",
+  "description": "Free public AI directory and creator hub: 100 free and open-source AI tools, 110 copy-paste templates, starter playbook, med spa missed-call AI agent, music, GTA 6 videos, brands, and ebooks.",
+  "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]

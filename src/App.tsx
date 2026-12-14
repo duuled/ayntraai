@@ -8,13 +8,15 @@ import { QuantumBackground } from './components/QuantumBackground';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { DirectorySection } from './components/DirectorySection';
-import { MyWorkSection } from './components/MyWorkSection';
+import { TemplatesSection } from './components/TemplatesSection';
+import { PlaybookSection } from './components/PlaybookSection';
+import { OfferSection } from './components/OfferSection';
+import { MusicSection } from './components/MusicSection';
+import { GtaSection } from './components/GtaSection';
+import { BrandsSection } from './components/BrandsSection';
 import { MyEbooksSection } from './components/MyEbooksSection';
-import { StartHereSection } from './components/StartHereSection';
-import { ForBusinessesSection } from './components/ForBusinessesSection';
-import { AboutSection } from './components/AboutSection';
-import { Footer } from './components/Footer';
 import { EbooksPage } from './components/EbooksPage';
+import { Footer } from './components/Footer';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'hub' | 'ebooks'>('hub');
@@ -41,46 +43,52 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen text-[#e6e0f5] font-sans selection:bg-purple-300 selection:text-[#080510]">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#090517] text-violet-50 font-sans selection:bg-cyan-400 selection:text-[#090517]">
       <QuantumBackground />
 
-      <div className="relative z-10">
+      <div className="relative z-10 flex min-h-screen flex-col">
         <Navbar
           currentPage={currentPage}
           onNavigateHub={handleNavigateHub}
           onNavigateEbooks={handleNavigateEbooks}
         />
 
-        {currentPage === 'ebooks' ? (
-          <main>
+        <main className="flex-1">
+          {currentPage === 'ebooks' ? (
             <EbooksPage onBack={() => handleNavigateHub()} />
-          </main>
-        ) : (
-          <main>
-            {/* 1. HERO */}
-            <Hero onBrowseTools={() => scrollToSection('directory')} />
+          ) : (
+            <>
+              {/* 1. HERO */}
+              <Hero onGetFreeTools={() => scrollToSection('directory')} />
 
-            {/* 2. THE DIRECTORY */}
-            <DirectorySection />
+              {/* 2. FREE AI TOOLS DIRECTORY — 100 TOOLS */}
+              <DirectorySection />
 
-            {/* 3. MY WORK */}
-            <MyWorkSection />
+              {/* 3. COPY-PASTE TEMPLATES — 110 TEMPLATES */}
+              <TemplatesSection />
 
-            {/* 4. MY EBOOKS */}
-            <MyEbooksSection onOpenEbooksPage={handleNavigateEbooks} />
+              {/* 4. FREE PLAYBOOK / CHECKLIST */}
+              <PlaybookSection />
 
-            {/* 5. START HERE */}
-            <StartHereSection />
+              {/* 5. THE OFFER — MISSED-CALL AI AGENT */}
+              <OfferSection />
 
-            {/* 6. FOR BUSINESSES */}
-            <ForBusinessesSection />
+              {/* 6. MY MUSIC */}
+              <MusicSection />
 
-            {/* 7. ABOUT */}
-            <AboutSection />
-          </main>
-        )}
+              {/* 7. GTA 6 VIDEOS */}
+              <GtaSection />
 
-        {/* 8. FOOTER */}
+              {/* 8. MY BRANDS & WEBSITES */}
+              <BrandsSection />
+
+              {/* 9. MY EBOOKS */}
+              <MyEbooksSection onOpenEbooksPage={handleNavigateEbooks} />
+            </>
+          )}
+        </main>
+
+        {/* 10. FOOTER */}
         <Footer />
       </div>
     </div>

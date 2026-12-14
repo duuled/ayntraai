@@ -4,63 +4,62 @@
  */
 
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
-
-const INSTAGRAM_URL = 'https://www.instagram.com/aiayntra';
-const HEALTH_URL = 'https://www.thishealthiswealth.com';
-const FOOD_URL = 'https://theflavorcrave.com';
-const GUMROAD_URL = 'https://captainay7.gumroad.com/';
+import { ExternalLink } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-purple-300/[0.09] py-10 bg-[#080510]/70 backdrop-blur-sm">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <footer className="border-t border-cyan-400/20 bg-[#070312]/90 px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-5xl flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1.5">
-          <div className="font-mono text-lg font-bold tracking-tight text-white">
-            ayntra
+          <div className="text-base font-extrabold tracking-tight text-white">
+            AYNTRA
           </div>
-          <div className="text-xs font-mono text-[#a597c7]">
-            Instagram:{' '}
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-purple-200 hover:text-white transition-colors"
-            >
-              @aiayntra
-            </a>
-          </div>
+          <p className="text-sm text-violet-200/85 leading-relaxed">
+            @officialourenzo for content and AI tools. @alobxyy for music.
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[#d4cbe9]">
+        <nav
+          aria-label="Social links"
+          className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium"
+        >
           <a
-            href={HEALTH_URL}
+            href="https://www.instagram.com/officialourenzo"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-white transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200 whitespace-nowrap"
           >
-            <span>thishealthiswealth.com</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#8f83b3]" />
+            <span>@officialourenzo</span>
+            <ExternalLink className="w-3.5 h-3.5" />
           </a>
           <a
-            href={FOOD_URL}
+            href="https://www.instagram.com/alobxyy"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-white transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200 whitespace-nowrap"
           >
-            <span>theflavorcrave.com</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#8f83b3]" />
+            <span>@alobxyy</span>
+            <ExternalLink className="w-3.5 h-3.5" />
           </a>
           <a
-            href={GUMROAD_URL}
+            href="https://www.youtube.com/@mostliveunderground"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-white transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200 whitespace-nowrap"
           >
-            <span>Gumroad</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#8f83b3]" />
+            <span>YouTube</span>
+            <ExternalLink className="w-3.5 h-3.5" />
           </a>
-        </div>
+          <a
+            href="https://linktr.ee/alobxy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200 whitespace-nowrap"
+          >
+            <span>Linktree</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </nav>
       </div>
     </footer>
   );
