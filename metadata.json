@@ -1,6 +1,6 @@
 {
   "name": "AYNTRA — 100 Free AI Tools + 110 Copy-Paste Templates",
-  "description": "Free public AI directory and creator hub: 100 free and open-source AI tools, 110 copy-paste templates, starter playbook, med spa missed-call AI agent, music, GTA 6 videos, brands, and ebooks.",
+  "description": "Custom AI funnel and automation blueprint generator for creators, local service businesses, e-commerce brands, and B2B agencies.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

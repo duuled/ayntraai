@@ -4,13 +4,13 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #090517;
+    background-color: #070709;
     overflow-x: hidden;
   }
 
   body {
-    background-color: #090517;
-    color: #ede9fe;
+    background-color: #070709;
+    color: #f4f4f5;
     overflow-x: hidden;
   }
 
@@ -19,56 +19,18 @@
   }
 }
 
-@keyframes ps2-drift-a {
-  0% {
-    transform: translate3d(0%, 0%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(10%, 8%, 0) scale(1.07);
-  }
-  100% {
-    transform: translate3d(0%, 0%, 0) scale(1);
-  }
+.ayntra-card {
+  background-color: #0e0e13;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-@keyframes ps2-drift-b {
-  0% {
-    transform: translate3d(0%, 0%, 0) scale(1.04);
-  }
-  50% {
-    transform: translate3d(-10%, -8%, 0) scale(0.96);
-  }
-  100% {
-    transform: translate3d(0%, 0%, 0) scale(1.04);
-  }
+.ayntra-card-interactive {
+  background-color: #0e0e13;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.animate-ps2-drift-a {
-  animation: ps2-drift-a 26s ease-in-out infinite;
-}
-
-.animate-ps2-drift-b {
-  animation: ps2-drift-b 32s ease-in-out infinite;
-}
-
-.ps2-panel {
-  background: linear-gradient(180deg, rgba(20, 12, 46, 0.78) 0%, rgba(11, 7, 27, 0.88) 100%);
-  border: 1px solid rgba(34, 211, 238, 0.22);
-  box-shadow:
-    0 0 24px rgba(34, 211, 238, 0.08),
-    inset 0 1px 0 rgba(165, 243, 252, 0.14);
-}
-
-.ps2-panel-hover:hover {
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow:
-    0 0 28px rgba(34, 211, 238, 0.16),
-    inset 0 1px 0 rgba(165, 243, 252, 0.22);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-ps2-drift-a,
-  .animate-ps2-drift-b {
-    animation: none;
-  }
+.ayntra-card-interactive:hover {
+  border-color: rgba(204, 255, 0, 0.35);
 }
